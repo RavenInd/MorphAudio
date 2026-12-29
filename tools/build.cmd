@@ -18,7 +18,7 @@ cl %FLAGS% /DMA_DRY_LAB ..\src\apo.cpp ..\tests\effect.cpp ole32.lib advapi32.li
 .\effect.exe || exit /b 1
 rc /nologo /d MA_Capture /fo capture.res ..\src\version.rc || exit /b 1
 rc /nologo /d MA_Send /fo send.res ..\src\version.rc || exit /b 1
-cl %FLAGS% /LD ..\src\apo.cpp capture.res ole32.lib advapi32.lib uuid.lib /link /MANIFEST:NO /out:MorphAudioCapture.dll || exit /b 1
+cl %FLAGS% /LD ..\src\apo.cpp capture.res ole32.lib advapi32.lib uuid.lib /link /MANIFEST:NO /DEF:..\src\capture.def /out:MorphAudioCapture.dll || exit /b 1
 cl %FLAGS% ..\src\send.cpp send.res ole32.lib uuid.lib /link /subsystem:windows /entry:wmainCRTStartup /out:MorphAudioSend.exe || exit /b 1
 .\MorphAudioSend.exe --offline-test || exit /b 1
 popd

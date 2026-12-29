@@ -222,8 +222,8 @@ public:
  }
 };
 }
-extern "C" __declspec(dllexport) HRESULT __stdcall DllCanUnloadNow(){return live.load()==0?S_OK:S_FALSE;}
-extern "C" __declspec(dllexport) HRESULT __stdcall DllGetClassObject(REFCLSID c,REFIID i,void** out){
+STDAPI DllCanUnloadNow(void){return live.load()==0?S_OK:S_FALSE;}
+STDAPI DllGetClassObject(REFCLSID c,REFIID i,void** out){
  if(!out)return E_POINTER;
  *out=nullptr;if(c!=cls)return CLASS_E_CLASSNOTAVAILABLE;
  auto f=new(std::nothrow) Factory;if(!f)return E_OUTOFMEMORY;
