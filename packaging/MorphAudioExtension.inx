@@ -1,0 +1,34 @@
+; ISOLATED CLEAN BENCH ONLY. No coexistence or automatic installation.
+[Version]
+Signature="$WINDOWS NT$"
+Class=Extension
+ClassGuid={E2F84CE7-8EFA-411C-AA69-97454CA4CB57}
+Provider=%Vendor%
+ExtensionId={85E80E93-1CCA-431F-B89A-7C7B7B517DEB}
+DriverVer=12/29/2026,0.1.0.0
+CatalogFile=MorphAudioExtension.cat
+PnpLockDown=1
+[Manufacturer]
+%Vendor%=Models,NTamd64.10.0...22621
+[Models.NTamd64.10.0...22621]
+%Name%=Microphone,USB\VID_03F0&PID_0294&REV_4101&MI_00
+[Microphone]
+[Microphone.Components]
+AddComponent=MorphAudioCapture,,FxChild
+[FxChild]
+ComponentIDs=MorphAudio_QuadCastS_4101_MI00
+Description=%Name%
+[Microphone.Interfaces]
+AddInterface={6994AD04-93EF-11D0-A3CC-00A0C9223196},%Ref%,Fx
+[Fx]
+AddReg=Binding
+[Binding]
+HKR,"FX\0","{D04E05A6-594B-4FB6-A80D-01AF5EED7D1D},0",0x00000002,%Association%
+HKR,"FX\0","{D04E05A6-594B-4FB6-A80D-01AF5EED7D1D},7",0x00000002,%Id%
+HKR,"FX\0","{D3993A3F-99C2-4402-B5EC-A92A0367664B},7",0x00010002,"{C18E2F7E-933D-4965-B7D1-1EEF228D2AF3}"
+[Strings]
+Id="{9464E883-BAB4-4FFD-B02D-4AE793510D33}"
+Name="MorphAudio Capture Extension"
+Vendor="MorphAudio"
+Ref="global"
+Association="{DFF21BE1-F70F-11D0-B917-00A0C9223196}"

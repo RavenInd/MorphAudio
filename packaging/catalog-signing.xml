@@ -1,0 +1,6 @@
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <catalog-file path="Capture/MorphAudioCapture.cat"><authenticode-sign/></catalog-file>
+    <catalog-file path="Extension/MorphAudioExtension.cat"><authenticode-sign/></catalog-file>
+  </zip-file>
+</artifact-configuration>

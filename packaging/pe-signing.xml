@@ -1,0 +1,11 @@
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <pe-file-set product-name="MorphAudio" product-version="0.1.0.0"
+                 file-version="0.1.0.0" company-name="MorphAudio contributors"
+                 original-filename="${file.name}">
+      <include path="MorphAudioCapture.dll"/>
+      <include path="MorphAudioSend.exe"/>
+      <for-each><authenticode-sign/></for-each>
+    </pe-file-set>
+  </zip-file>
+</artifact-configuration>
